@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Instagram Engagement Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <h1>📊 Instagram Engagement Analyzer</h1>
+            <button id="backBtn" class="btn-secondary">← New Analysis</button>
+        </nav>
+
+        <!-- Analytics Summary Cards -->
+        <div class="analytics-summary">
+            <div class="card card-stat">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <h3>Total Followers</h3>
+                    <p id="totalFollowers" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="card card-stat">
+                <div class="stat-icon">➡️</div>
+                <div class="stat-content">
+                    <h3>Total Following</h3>
+                    <p id="totalFollowing" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="card card-stat">
+                <div class="stat-icon">🤝</div>
+                <div class="stat-content">
+                    <h3>Mutual Followers</h3>
+                    <p id="mutualFollowers" class="stat-number">0</p>
+                    <span id="mutualPercent" class="stat-percent"></span>
+                </div>
+            </div>
+
+            <div class="card card-stat">
+                <div class="stat-icon">❌</div>
+                <div class="stat-content">
+                    <h3>Not Following Back</h3>
+                    <p id="notFollowingBack" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="card card-stat">
+                <div class="stat-icon">👤</div>
+                <div class="stat-content">
+                    <h3>You Don't Follow</h3>
+                    <p id="youDontFollowBack" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="card card-stat">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <h3>Engagement Rate</h3>
+                    <p id="engagementRate" class="stat-number">0%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-section">
+            <div class="card">
+                <h2>Engagement Distribution</h2>
+                <canvas id="engagementChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="controls-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Lists</button>
+                <button class="filter-btn" data-filter="followers">Followers</button>
+                <button class="filter-btn" data-filter="following">Following</button>
+                <button class="filter-btn" data-filter="mutual">Mutual Followers</button>
+                <button class="filter-btn" data-filter="not-following-back">Not Following Back</button>
+                <button class="filter-btn" data-filter="you-dont-follow">You Don't Follow</button>
+                <button class="filter-btn" data-filter="extras">Other Data</button>
+            </div>
+
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Search username..."
+                    class="search-input"
+                >
+            </div>
+        </div>
+
+        <!-- Lists Section -->
+        <div class="lists-section">
+            <!-- All Lists Container -->
+            <div id="allContainer" class="list-container active">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>All Data</h2>
+                        <span id="allCount" class="count-badge">0</span>
+                    </div>
+                    <div id="allList" class="user-list"></div>
+                </div>
+            </div>
+
+            <!-- Mutual Followers -->
+            <div id="mutualContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Mutual Followers 🤝</h2>
+                        <span id="mutualCount" class="count-badge">0</span>
+                    </div>
+                    <div id="mutualList" class="user-list"></div>
+                    <button class="btn-export" data-list="mutualFollowers">📥 Export to CSV</button>
+                </div>
+            </div>
+
+            <!-- Not Following Back -->
+            <div id="notFollowingContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Not Following Back ❌</h2>
+                        <span id="notFollowingCount" class="count-badge">0</span>
+                    </div>
+                    <div id="notFollowingList" class="user-list"></div>
+                    <button class="btn-export" data-list="notFollowingBack">📥 Export to CSV</button>
+                </div>
+            </div>
+
+            <!-- You Don't Follow -->
+            <div id="youDontContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>You Don't Follow Back 👤</h2>
+                        <span id="youDontCount" class="count-badge">0</span>
+                    </div>
+                    <div id="youDontList" class="user-list"></div>
+                    <button class="btn-export" data-list="youDontFollowBack">📥 Export to CSV</button>
+                </div>
+            </div>
+
+            <!-- Followers Only -->
+            <div id="followersContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Followers 📥</h2>
+                        <span id="followersCount" class="count-badge">0</span>
+                    </div>
+                    <div id="followersList" class="user-list"></div>
+                    <button class="btn-export" data-list="followers">📥 Export to CSV</button>
+                </div>
+            </div>
+
+            <!-- Following Only -->
+            <div id="followingContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Following ➡️</h2>
+                        <span id="followingCount" class="count-badge">0</span>
+                    </div>
+                    <div id="followingList" class="user-list"></div>
+                    <button class="btn-export" data-list="following">📥 Export to CSV</button>
+                </div>
+            </div>
+
+            <!-- Extras (blocked, close friends, etc) -->
+            <div id="extrasContainer" class="list-container hidden">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Other Data 📂</h2>
+                    </div>
+                    <div id="extrasList" class="extras-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🔒 Your data is processed locally and never stored on our servers</p>
+        </div>
+
+        <!-- User Details Modal -->
+        <div id="userModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalUsername">@username</h2>
+                <div id="modalDetails" class="modal-details">
+                    <!-- Details will be populated here -->
+                </div>
+                <div class="modal-actions">
+                    <a id="modalInstaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">View on Instagram</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

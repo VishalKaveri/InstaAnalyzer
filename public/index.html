@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Engagement Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="upload-section">
+            <!-- Header -->
+            <div class="header">
+                <h1>📊 Instagram Engagement Analyzer</h1>
+                <p>Analyze your Instagram followers and following data</p>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="upload-card">
+                <div class="upload-icon">📤</div>
+                <h2>Upload Your Instagram Data</h2>
+                <p>Download your data from Instagram, then upload the ZIP file here</p>
+
+                <div class="upload-box">
+                    <input 
+                        type="file" 
+                        id="zipInput" 
+                        accept=".zip" 
+                        style="display: none;"
+                    >
+                    <button class="btn-upload" id="uploadBtn">
+                        <span>Choose ZIP File</span>
+                    </button>
+                    <p id="fileName" class="file-name">No file selected</p>
+                </div>
+
+                <!-- Loading spinner -->
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Processing your data (this may take a moment)...</p>
+                </div>
+
+                <!-- Error message -->
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <div class="info-section">
+                    <h3>How to get your Instagram data:</h3>
+                    <ol>
+                        <li>Open Instagram Settings</li>
+                        <li>Go to "Accounts" → "Download Your Info"</li>
+                        <li>Select HTML or JSON format</li>
+                        <li>Request a download (Instagram will prepare it in a few days)</li>
+                        <li>Download the ZIP file and upload it here</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>🔒 Your data is processed locally and never stored on our servers</p>
+                <p>Made with ❤️ for Instagram enthusiasts</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
